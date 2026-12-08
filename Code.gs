@@ -5,7 +5,8 @@
  * Cole este código em Extensões > Apps Script, dentro de uma Planilha Google nova.
  */
 
-const SENHA = 'MelhoresBesouro@2026';
+// Senha alterada: coloque a senha real só aqui no Apps Script, nunca no GitHub (o repositório é público).
+const SENHA = 'TROQUE_AQUI';
 const ABA = 'Votos';
 
 function aba_() {

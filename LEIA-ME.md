@@ -2,7 +2,7 @@
 
 ## 1. Planilha e script (5 min)
 1. Crie uma Planilha Google nova: "Melhores do Ano 2026 – Votos".
-2. Menu **Extensões > Apps Script**. Apague o que estiver lá e cole o conteúdo de `Code.gs`. Salve.
+2. Menu **Extensões > Apps Script**. Apague o que estiver lá e cole o conteúdo de `Code.gs`. Na linha `const SENHA = 'TROQUE_AQUI';`, troque TROQUE_AQUI pela senha da organização (ela não fica no GitHub). Salve.
 3. Clique em **Implantar > Nova implantação** > tipo **App da Web**.
    - Executar como: **Eu**
    - Quem pode acessar: **Qualquer pessoa**
@@ -20,7 +20,7 @@ O site é o `index.html` **mais a pasta `assets/`** (besouro, troféu e asas). O
 ## Como funciona
 - Votante escolhe a unidade (RJ, SP ou POA) e vota em todas as categorias dela (Parte 1). Uma tela de transição avisa que começa a Parte 2, com as 5 categorias nacionais. Não dá para pular: o envio só libera com todas respondidas.
 - Cada aparelho vota uma vez: o site guarda um código no navegador e a planilha recusa um segundo envio com o mesmo código.
-- Resultados: botão "Ver resultados (organização)" + senha MelhoresBesouro@2026. A senha é conferida pela planilha, não fica no site.
+- Resultados: botão "Ver resultados (organização)" + a senha definida na linha SENHA do Code.gs. A senha é conferida pela planilha, não fica no site.
 - Os votos ficam na aba "Votos" (uma linha por categoria votada, sem nome de quem votou).
 
 ## Limite do "um voto por aparelho"
