@@ -13,9 +13,9 @@ Abra `index.html` num editor de texto, procure `const SCRIPT_URL = "";` e cole o
 (Sem o endereço, o site roda em "modo de demonstração" e não grava nada.)
 
 ## 3. Publicar
-O `index.html` é um arquivo único (imagens já dentro dele). Pode ser publicado em qualquer hospedagem:
-- No domínio da Comunicação (melhoresdoano.agenciabesouro.com), subindo o arquivo na raiz; ou
-- Netlify Drop (app.netlify.com/drop): arrastar a pasta com o index.html.
+O site é o `index.html` **mais a pasta `assets/`** (besouro, troféu e asas). Os dois precisam ir juntos, lado a lado. Pode ser publicado em qualquer hospedagem:
+- No domínio da Comunicação (melhoresdoano.agenciabesouro.com), subindo o index.html e a pasta assets na raiz; ou
+- Netlify Drop (app.netlify.com/drop): arrastar a pasta do projeto inteira.
 
 ## Como funciona
 - Votante escolhe a unidade (RJ, SP ou POA) e vota em todas as categorias dela (Parte 1). Uma tela de transição avisa que começa a Parte 2, com as 5 categorias nacionais. Não dá para pular: o envio só libera com todas respondidas.
