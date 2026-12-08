@@ -108,7 +108,7 @@ body[data-scene=done] .smoke{opacity:.95}
 .screen{display:none;flex:1;flex-direction:column}
 .screen.on{display:flex;animation:screenIn .6s var(--ease) both}
 .center{text-align:center}
-.demo{align-self:center;margin:0 0 10px;padding:6px 14px;border-radius:999px;background:rgba(117,90,44,.55);border:1px solid rgba(228,184,94,.35);color:var(--gold-highlight);font:500 12px var(--font-body);text-align:center}
+.demo{align-self:center;margin:0 0 10px;padding:6px 14px;border-radius:999px;background:rgba(58,46,22,.94);border:1px solid rgba(228,184,94,.35);color:var(--gold-highlight);font:500 12px var(--font-body);text-align:center}
 
 /* ============ Tipografia ============ */
 h1,h2,h3,p{margin:0}
@@ -358,6 +358,17 @@ input[type=password]:focus{outline:none;border-color:var(--gold-primary);box-sha
  .mini{padding:0 46px}
  .mini .n::before,.mini .n::after{display:none}
 }
+/* ============ Celular: asas mais transparentes e sempre atrás dos textos ============ */
+@media (max-width:719px){
+ .w-tl{--op:.5}
+ .w-br{--op:.4;bottom:-7%}
+ .w-tr{--op:.3}
+ .w-bl{--op:.26}
+ .l-home,.l-mid{--op:.22}
+ .l-done1,.l-done2{--op:.24}
+ .ewing{--op:.8}
+ .screen>*,.donewrap>*:not(.emblem){position:relative;z-index:1}
+}
 /* ============ Movimento reduzido: tudo estático e legível ============ */
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
@@ -403,7 +414,7 @@ input[type=password]:focus{outline:none;border-color:var(--gold-primary);box-sha
   <svg viewBox="0 0 270 44" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bg-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5D58B"/><stop offset="1" stop-color="#C99A42"/></linearGradient></defs><polygon points="18,1 252,1 269,22 252,43 18,43 1,22" fill="rgba(17,16,13,.45)" stroke="url(#bg-g)" stroke-width="1.2" vector-effect="non-scaling-stroke"/><polygon points="21,5 249,5 262,22 249,39 21,39 8,22" fill="none" stroke="#C99A42" stroke-opacity=".45" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
   <span>VOTAÇÃO 2026</span>
  </div>
- <p class="lead rv" style="--k:7">São duas partes: <b>1)</b> as categorias da sua unidade e <b>2)</b> as categorias nacionais.<br><b>É rápido e ninguém fica sabendo em quem você votou.</b></p>
+ <p class="lead rv" style="--k:7">São duas partes:<br><b>1)</b> as categorias da sua unidade.<br><b>2)</b> as categorias nacionais.<br><b>É rápido e ninguém fica sabendo em quem você votou.</b></p>
  <div class="actions rv" style="--k:8">
   <button class="btn prim" id="go"><span id="golabel">Começar a votar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="btn sec" data-go="s-login">Ver resultados (organização)</button>
