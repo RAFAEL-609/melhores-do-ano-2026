@@ -7,6 +7,7 @@
    - Executar como: **Eu**
    - Quem pode acessar: **Qualquer pessoa**
 4. Autorize com a sua conta e copie o endereço que termina em **/exec**.
+5. Em **Configurações do projeto** (engrenagem) > **Propriedades do script** > **Adicionar propriedade do script**: Propriedade `SENHA`, Valor = a senha dos resultados. A senha nunca vai para o repositório, que é público.
 
 ## 2. Ligar o site à planilha
 Abra `index.html` num editor de texto, procure `const SCRIPT_URL = "";` e cole o endereço entre as aspas.
@@ -20,7 +21,7 @@ O site é o `index.html` **mais a pasta `assets/`** (besouro, troféu e asas). O
 ## Como funciona
 - Votante escolhe a unidade (RJ, SP ou POA) e vota em todas as categorias dela (Parte 1). Uma tela de transição avisa que começa a Parte 2, com as 5 categorias nacionais. Não dá para pular: o envio só libera com todas respondidas.
 - Cada aparelho vota uma vez: o site guarda um código no navegador e a planilha recusa um segundo envio com o mesmo código.
-- Resultados: botão "Ver resultados (organização)" + senha MelhoresBesouro@2026. A senha é conferida pela planilha, não fica no site.
+- Resultados: botão "Ver resultados (organização)" + senha (guardada nas Propriedades do script). A senha é conferida pela planilha, não fica no site nem no repositório.
 - Os votos ficam na aba "Votos" (uma linha por categoria votada, sem nome de quem votou).
 
 ## Limite do "um voto por aparelho"
@@ -35,4 +36,4 @@ Quem apagar os dados do navegador ou usar outro navegador/aba anônima consegue 
 
 ## Ajustes
 - Indicados e categorias ficam no começo do script do index.html (blocos UNIDADES e NACIONAL).
-- Para trocar a senha, altere a linha SENHA no Code.gs e faça "Implantar > Gerenciar implantações > Editar > Nova versão".
+- Para trocar a senha, altere a propriedade SENHA em Configurações do projeto > Propriedades do script (vale na hora, sem nova implantação).
