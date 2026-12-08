@@ -36,7 +36,8 @@ function json_(obj) {
 /** Registra um voto completo (unidade + nacionais). */
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  // Muitos votos ao mesmo tempo entram em fila (até 60 s); se ainda assim não der, o site tenta de novo sozinho.
+  if (!lock.tryLock(60000)) return json_({ ok: false, motivo: 'ocupado' });
   try {
     const d = JSON.parse(e.postData.contents);
     const dev = String(d.deviceId || '').slice(0, 80);
