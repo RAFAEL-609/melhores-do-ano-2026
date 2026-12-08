@@ -5,11 +5,21 @@
  * Cole este código em Extensões > Apps Script, dentro de uma Planilha Google nova.
  */
 
-const SENHA = 'MelhoresBesouro@2026';
+// A senha NÃO fica no código (o repositório é público).
+// Defina em: Apps Script > Configurações do projeto (engrenagem) > Propriedades do script
+//   Propriedade: SENHA   |   Valor: a senha combinada com a organização
+const SENHA = PropertiesService.getScriptProperties().getProperty('SENHA');
 const ABA = 'Votos';
 
+// Planilha dos votos: se o script estiver dentro da planilha, usa ela mesma;
+// se for um projeto separado, defina a propriedade do script PLANILHA_ID com o ID da planilha.
+function planilha_() {
+  const id = PropertiesService.getScriptProperties().getProperty('PLANILHA_ID');
+  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 function aba_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = planilha_();
   let sh = ss.getSheetByName(ABA);
   if (!sh) {
     sh = ss.insertSheet(ABA);
@@ -60,7 +70,7 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.acao !== 'resultados') return json_({ ok: true, status: 'online' });
-  if (p.senha !== SENHA) return json_({ ok: false, motivo: 'senha' });
+  if (!SENHA || p.senha !== SENHA) return json_({ ok: false, motivo: 'senha' });
 
   const sh = aba_();
   const last = sh.getLastRow();
